@@ -1,0 +1,34 @@
+name: Reuseable build 
+
+on:
+  workflow_call:
+    inputs:
+      app_name:
+        required: true
+        type: string
+      environment:
+        required: true
+        type: string
+        default: staging
+    secrets:
+      docker_token:
+        required: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code 
+        uses: actions/checkout@v4
+      - name: print build info 
+        run: | 
+          echo "Building  ${{ inputs.app_name}} for ${{ inputs.environment}}"
+      - name: verify secret exists
+        run: |  
+          if [ -n "${{ secrets.docker_token}}"]; then
+            echo "Docker token is set :true"
+          else
+            echo "Docker token missing"
+          fi    
+
